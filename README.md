@@ -164,3 +164,66 @@ Explore these exercises to go deeper on the Copilot features:
 
 
 > **Instructor Note**: Each exercise has a `> Instructor Guide` section visible only in the markdown source. Exercises are designed so attendees never need to copy code — they copy **prompts** and let Copilot generate the output.
+
+---
+
+## ITMS API Scaffold (Exercise 12)
+
+The ITMS REST API scaffold is created with Node.js, TypeScript, and Express (aligned to the TSD stack).
+
+### Quick Start
+
+1. Install dependencies:
+
+    ```bash
+    npm install
+    ```
+
+2. Start the API in development mode:
+
+    ```bash
+    npm run dev
+    ```
+
+3. Verify health endpoint:
+
+    ```bash
+    curl http://localhost:3000/api/v1/health
+    ```
+
+Expected response shape:
+
+```json
+{
+  "status": "ok",
+  "timestamp": "2026-03-25T10:00:00.000Z",
+  "version": "1.0.0"
+}
+```
+
+### API Scaffold Structure
+
+```
+src/
+  routes/
+  controllers/
+  services/
+  repositories/
+  models/
+  middleware/
+  config/
+  data/
+```
+
+### Environment Variables
+
+Use the values from `.env.example`:
+
+```env
+PORT=3000
+NODE_ENV=development
+USE_DATABASE=false
+DB_CONNECTION_STRING=
+```
+
+`USE_DATABASE=false` keeps the app on JSON flat-file storage. Set `USE_DATABASE=true` later to switch to a real database-backed repository implementation.
